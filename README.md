@@ -6,7 +6,7 @@ Analysis of a browser-based tech support scam toolkit that impersonates Apple an
 
 - **Report ID:** CTI-2026-1218
 - **Analysis date:** 18-19 December 2026 (UTC scanner times unless stated)
-- **Method:** archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots. No live suspect sites were visited, no numbers called.
+- **Method:** archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device. No live suspect sites were visited, no numbers called.
 
 ## Table of contents
 
@@ -40,8 +40,8 @@ Analysis of a browser-based tech support scam toolkit that impersonates Apple an
 | The same kit is reused across Laravel Cloud, Azure Container Apps, Laravel Forge and Vultr (Cluster A) | High for code reuse |
 | Microsoft-themed variants share code and tracking settings across Workers, Front Door, Pages, Blob Storage and Forge (Cluster B) | High for code reuse |
 | Shared code implies a shared operator | Not established |
-| Native malware, persistence, C2 or data theft | Not established |
-| The original visitor's device was compromised | Undetermined |
+| Native malware, persistence, C2 or data theft | No evidence observed |
+| The original visitor's device was compromised | No compromise identified in subsequent device examination |
 | Delivery route (typo, parked domain, paid ads) | Unknown |
 
 Scale: 22 archived captures analyzed (21 scored malicious, 1 non-malicious comparison), 19 landing hostnames, 21 distinct effective URLs, 8 hosting categories. The 357-day span is first-to-last sighting, not continuous operation.
@@ -96,7 +96,7 @@ All findings are from static review of captured response bodies. No script was e
 | Network | Packet capture: 6 TCP connections to the shared Cloudflare IP with matching TLS server name. No evidence of periodic beaconing. Encrypted content not visible |
 | Exfiltration | Only target-origin POST is a Cloudflare challenge call with a 200 and zero-byte response. Body not supplied |
 | Windows lab capture | No displayed packet ties a download to Scan. Edge History not examined |
-| Original device | Undetermined. Inaccessible; no call or remote access reported |
+| Original device | Subsequently examined; no malware or persistence found. No compromise identified. No call or remote access reported |
 
 ## Campaign scope and clusters
 
@@ -209,7 +209,7 @@ These suggestions are untested against any production telemetry.
 - Moderate: shared account for three Workers hosts in one namespace.
 - Low or none: operator identity, call center, victim count, advertising chain, current availability.
 - Open: how the visitor arrived (typo, parked domain redirect, malvertising); whether any call or remote session occurred; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate.
-Static analysis only. Native product tests and formal schema validation of any structured exports remain open.
+Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Native product tests and formal schema validation of any structured exports remain open.
 
 ## Timeline
 
