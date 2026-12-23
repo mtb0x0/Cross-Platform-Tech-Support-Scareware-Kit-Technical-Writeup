@@ -8,7 +8,7 @@ Analysis of a browser-based tech support scam toolkit that impersonates Apple an
 - **Analysis date:** 18-19 December 2026 (UTC scanner times unless stated)
 - **Method:** archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device. No live suspect sites were visited, no numbers called.
 
-Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mantzanido/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
+Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mtb0/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
 
 ## Table of contents
 
