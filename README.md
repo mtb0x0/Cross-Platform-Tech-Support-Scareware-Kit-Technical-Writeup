@@ -8,6 +8,8 @@ Analysis of a browser-based tech support scam toolkit that impersonates Apple an
 - **Analysis date:** 18-19 December 2026 (UTC scanner times unless stated)
 - **Method:** archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device. No live suspect sites were visited, no numbers called.
 
+Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mantzanido/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
+
 ## Table of contents
 
 - [Summary](#summary)
@@ -31,6 +33,7 @@ Analysis of a browser-based tech support scam toolkit that impersonates Apple an
 - [Timeline](#timeline)
 - [Source discrepancies reconciled](#source-discrepancies-reconciled)
 - [Contributing and contact](#contributing-and-contact)
+- [License](#license)
 
 ## Summary
 
@@ -79,10 +82,10 @@ All findings are from static review of captured response bodies. No script was e
 
 ### MITRE ATT&CK (assessed)
 
-- Observed: Impersonation (T1656), Obfuscated Files or Information (T1027). Verify current technique mapping before publication.
-- Assessed attempt: Endpoint Denial of Service (T1499).
-- Hypothesis only: Malvertising (T1583.008), based on advertising identifiers on other clusters.
-- Not established: T1189, T1204.002, C2, exfiltration. Do not tag these on the basis of a scam page or ordinary telemetry.
+- Observed: [Impersonation (T1656)](https://attack.mitre.org/techniques/T1656/) through Apple and Microsoft support branding, and [Obfuscated Files or Information (T1027)](https://attack.mitre.org/techniques/T1027/) in captured JavaScript. The mapping describes the observed techniques; the purpose of the obfuscated library code remains unverified.
+- Assessed attempt: [Endpoint Denial of Service (T1499)](https://attack.mitre.org/techniques/T1499/) through CPU-intensive workers. Impact was not measured.
+- Hypothesis only: [Malvertising (T1583.008)](https://attack.mitre.org/techniques/T1583/008/), based on advertising identifiers on other clusters.
+- Not established: [Drive-by Compromise (T1189)](https://attack.mitre.org/techniques/T1189/), [User Execution: Malicious File (T1204.002)](https://attack.mitre.org/techniques/T1204/002/), C2, exfiltration. Do not tag these on the basis of a scam page or ordinary telemetry.
 
 ## What was not found
 
@@ -238,3 +241,7 @@ The investigation went through several revisions. Where they conflict, the indep
 ## Contributing and contact
 
 If you operate affected infrastructure, or you see matching activity, please share sanitized findings with the relevant provider abuse team. Corrections and additional archived-scan evidence are welcome via issues.
+
+## License
+
+The original research and writeup in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for details. Please credit the author and cite report CTI-2026-1218 when reusing this work. Third-party material retains its respective rights.
