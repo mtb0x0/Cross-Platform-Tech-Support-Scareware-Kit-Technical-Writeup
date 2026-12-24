@@ -1,12 +1,17 @@
-# Cross-Platform Tech Support Scareware Kit: Technical Writeup
+# Cross-Platform Tech Support Scareware Kit: Technical Write-up
 
-Analysis of a browser-based tech support scam toolkit that impersonates Apple and Microsoft, observed across eight cloud hosting categories between 26 Dec 2025 and 18 Dec 2026.
+Threat intelligence case study of a browser-based technical support scam that impersonates Apple and Microsoft, with related captures across eight cloud hosting categories.
 
-**Handling note.** This is a sanitized public writeup. It omits callback phone numbers, full suspect hostname lists, account identifiers, victim details and private reporting receipts. Structured IOC exports (STIX, MISP, CSV) have not been regenerated or validated and are not included.
+| Report metadata | Detail |
+| --- | --- |
+| Report ID | CTI-2026-1218 |
+| Analysis dates | 18–19 December 2026 |
+| Archived sighting range | 26 December 2025–18 December 2026 |
+| Evidence | Archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device |
+| Status date | Infrastructure observations as of 19 December 2026; not a current availability assessment |
+| Time convention | UTC scanner timestamps unless stated otherwise |
 
-- **Report ID:** CTI-2026-1218
-- **Analysis date:** 18-19 December 2026 (UTC scanner times unless stated)
-- **Method:** archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device. No live suspect sites were visited, no numbers called.
+**Handling note.** This is a sanitized public write-up. It omits callback phone numbers, full suspect hostname lists, account identifiers, victim details and private reporting receipts. Structured IOC exports (STIX, MISP, CSV) have not been regenerated or validated and are not included. The toolkit code analysis used captured response bodies; no callback calls were made. Do not visit live suspect pages, execute captured code or call callback numbers.
 
 Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mtb0/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
 
@@ -37,17 +42,21 @@ Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Insi
 
 ## Summary
 
+**Assessment:** The evidence supports a browser-based social engineering toolkit reused across multiple hosting environments. It supports code-lineage and infrastructure observations, not a single-operator attribution. No native malware, persistence, command and control or data theft was identified in the reviewed evidence; this does not establish the absence of unobserved activity.
+
+**Defensive priority:** correlate the historical web indicators with follow-on activity before assessing compromise. Avoid blocking shared cloud infrastructure or general-purpose providers on the strength of a shared artifact.
+
 | Judgment | Confidence |
 | --- | --- |
 | The original page impersonated Apple support and urged the visitor to call a toll-free number | High |
 | The same kit is reused across Laravel Cloud, Azure Container Apps, Laravel Forge and Vultr (Cluster A) | High for code reuse |
 | Microsoft-themed variants share code and tracking settings across Workers, Front Door, Pages, Blob Storage and Forge (Cluster B) | High for code reuse |
-| Shared code implies a shared operator | Not established |
+| A common operator controls the related sites | Not established |
 | Native malware, persistence, C2 or data theft | No evidence observed |
-| The original visitor's device was compromised | No compromise identified in subsequent device examination |
+| Compromise of the original visitor's device | None identified in subsequent device examination |
 | Delivery route (typo, parked domain, paid ads) | Unknown |
 
-Scale: 22 archived captures analyzed (21 scored malicious, 1 non-malicious comparison), 19 landing hostnames, 21 distinct effective URLs, 8 hosting categories. The 357-day span is first-to-last sighting, not continuous operation.
+**Evidence scope:** 22 archived captures analyzed (21 scored malicious, 1 non-malicious comparison), 19 landing hostnames, 21 distinct effective URLs and eight hosting categories. The 357-day span is the first-to-last archived sighting, not continuous operation. These are sample counts, not a campaign-wide estimate.
 
 ## Encounters
 
@@ -65,7 +74,7 @@ Two Cloudflare Workers hosts displayed a Microsoft 365 "Safety Services" dialog 
 
 ## Technical analysis
 
-All findings are from static review of captured response bodies. No script was executed. The Apple mainContent.js, custom.js and javascriptfile2.js bodies were authenticated by matching their SHA-256 to the recorded urlscan response digests.
+The code findings in this section come from static review of captured response bodies. No captured script was executed as part of that static review. The Apple mainContent.js, custom.js and javascriptfile2.js bodies were authenticated by matching their SHA-256 to the recorded urlscan response digests.
 
 | Behavior | Mechanism | Limit |
 | --- | --- | --- |
@@ -123,7 +132,7 @@ Shared code is not shared ownership. Templates can be copied or distributed.
 
 ## Infrastructure and takedown status
 
-Status of the 24-entry host register on 19 Dec (UTC), 20 observations:
+Historical status of the 24-entry host register on 19 December 2026 (UTC), based on 20 observations:
 
 | Provider | Hosts | Observation |
 | --- | --- | --- |
@@ -188,7 +197,7 @@ Analytics script identifiers and configured domains, tracking domains, chat prop
 
 ## Detection and hunting guidance
 
-These suggestions are untested against any production telemetry.
+These are proposed hunting hypotheses, untested against production telemetry. Validate log availability, field mappings and expected benign matches before enforcing detections.
 
 - Hunt exact hostnames in DNS, proxy and EDR network events. Normalize hostnames and compare exact values. DNS cannot show paths or query parameters.
 - With full-URL telemetry, hunt the path-plus-parameter patterns above. A phone-number parameter alone is too broad.
@@ -212,6 +221,7 @@ These suggestions are untested against any production telemetry.
 - Moderate: shared account for three Workers hosts in one namespace.
 - Low or none: operator identity, call center, victim count, advertising chain, current availability.
 - Open: how the visitor arrived (typo, parked domain redirect, malvertising); whether any call or remote session occurred; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate.
+
 Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Native product tests and formal schema validation of any structured exports remain open.
 
 ## Timeline
@@ -231,7 +241,7 @@ Toolkit code analysis was static. The original visitor’s device was subsequent
 
 ## Source discrepancies reconciled
 
-The investigation went through several revisions. Where they conflict, the independent audit and latest summary govern.
+The investigation went through several revisions. Where earlier working counts differ, the reconciled audit and latest summary govern the figures in this report.
 
 - Seven scans (not six) across three Laravel Cloud hosts. Aggregate for six representative captures is 123 GET plus 15 POST (138), not 139 GET.
 - jQuery: 437,209 bytes in the hash-matching paste against 437,207 in scan metadata (unexplained). mainContent.js: 14,841 against 14,415 bytes, a 426-byte gap (unexplained). The hash was verified; both sizes are recorded.
