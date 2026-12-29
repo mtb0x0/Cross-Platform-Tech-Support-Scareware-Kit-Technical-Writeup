@@ -11,7 +11,7 @@ Threat intelligence case study of a browser-based technical support scam that im
 | Status date | Infrastructure observations as of 19 December 2026; not a current availability assessment |
 | Time convention | UTC scanner timestamps unless stated otherwise |
 
-**Handling note.** This is a sanitized public write-up. It omits callback phone numbers, the full private hostname register, account identifiers, victim details and private reporting receipts. The [public detections](detections/) include only the previously published archive-backed hostname subset. Structured IOC exports (STIX, MISP, CSV) have not been regenerated or validated and are not included. The toolkit code analysis used captured response bodies; no callback calls were made. Do not visit live suspect pages, execute captured code or call callback numbers.
+**Handling note.** This is a sanitized public write-up. It omits callback phone numbers, the full private hostname register, account identifiers, victim details and private reporting receipts. The [public detections](detections/) include only the previously published archive-backed hostname subset. [Public IOC exports](iocs/) are available in CSV, STIX 2.1 and MISP formats, restricted to historical hunting indicators; formal platform validation remains pending. The toolkit code analysis used captured response bodies; no callback calls were made. Do not visit live suspect pages, execute captured code or call callback numbers.
 
 Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mtb0/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
 
@@ -27,6 +27,7 @@ Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Insi
 - [Campaign scope and clusters](#campaign-scope-and-clusters)
 - [Infrastructure and takedown status](#infrastructure-and-takedown-status)
 - [Indicators](#indicators)
+  - [Machine-readable IOC exports](#machine-readable-ioc-exports)
   - [Script hashes (SHA-256 of archived responses)](#script-hashes-sha-256-of-archived-responses)
   - [Image leads (discovery pivots only)](#image-leads-discovery-pivots-only)
   - [Page and URL patterns](#page-and-url-patterns)
@@ -158,6 +159,10 @@ Reputation check (VirusTotal, 18 hostnames plus one exact URL, mixed age, select
 
 Historical, evidence-backed starting points. Validate before enforcement.
 
+### Machine-readable IOC exports
+
+The [IOC export directory](iocs/) contains 28 historical hunting indicators: 18 exact hostnames matching the public detection list and 10 SHA-256 digests of archived web responses. Download [CSV](iocs/indicators.csv), [STIX 2.1](iocs/stix-2.1.json), or [MISP JSON](iocs/misp-event.json). All three formats passed offline structure and cross-format reconciliation checks. The MISP event is unpublished with IDS flags disabled. Official STIX validation and MISP import testing remain pending. These are not current blocklist entries; the shared infrastructure, private leads and weak correlation artifacts are intentionally excluded. See the [export README](iocs/README.md) for provenance and handling.
+
 ### Script hashes (SHA-256 of archived responses)
 
 | Resource | SHA-256 |
@@ -253,7 +258,7 @@ All 64 designed synthetic cases met their expected outcomes. The DNS and TLS pos
 - Low or none: operator identity, call center, victim count, advertising chain, current availability.
 - Open: how the visitor arrived (typo, parked domain redirect, malvertising); whether any call or remote session occurred; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate.
 
-Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Production telemetry testing, fresh validation of the sanitized detection rules, and formal schema validation of structured IOC exports remain open.
+Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Production telemetry testing, fresh engine validation of the sanitized detection rules, formal STIX schema/pattern validation and live MISP import testing remain open. The public export files have passed offline structural and cross-format consistency checks.
 
 ## Timeline
 

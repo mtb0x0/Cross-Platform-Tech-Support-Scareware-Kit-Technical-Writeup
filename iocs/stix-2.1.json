@@ -1,0 +1,650 @@
+{
+  "type": "bundle",
+  "id": "bundle--99f842ce-5fc7-41cb-acb4-6ea01128a0fb",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4459b6dd-a329-4987-b701-d7b0e1437fb6",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'osdddus-dcfcfv-production-qhbgzn.laravel.cloud']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bb062891-7c62-483f-88c5-8df242978ac7",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'newowlll-qivtdfoq.on-forge.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--dcf22db5-8888-45a2-9985-485b25862e7c",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'orange-boat-c2a3.06a8a063.workers.dev']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--920d831e-672d-4609-8ca5-dea114f0e190",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'sieradaffodila3-cxfkd8h3gterekgs.z03.azurefd.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--58544a7c-7ff9-4f6e-85e8-6793bc76e440",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = '18889020439-4vdzcl.pages.dev']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--eb226224-01ea-498c-bf6b-e6232c729a11",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'mwsaotreg.z13.web.core.windows.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d9230ff7-37a7-4e43-8888-e4cf81c49b65",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'osssaka-11.salmonmushroom-f0512d66.westus2.azurecontainerapps.io']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e771b984-c9af-47e0-aa97-d5d5c4b2fb7b",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'needfrer-4.salmonmushroom-f0512d66.westus2.azurecontainerapps.io']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bee5759b-10b9-4176-ae08-1f25a190e699",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = '9001auisawesom133.z5.web.core.windows.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bf94af76-9261-4f40-80aa-5499c086e0f0",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'blackback-freeze-8904-qlax9jew.on-forge.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1c4adceb-37a1-467e-b54a-a6f074b714d8",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'k3t8n5p1.z11.web.core.windows.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d5296bf5-8afc-40d8-b98c-1b89e4ccb81b",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'repopmorlat-mbdyrhgu.on-forge.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--289a685b-d19e-448a-b02c-5f98986bb99c",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'windows-alert.06a8a063.workers.dev']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3d7627b5-3944-4e40-bd03-b6fb4fbb4521",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'windows-virus.06a8a063.workers.dev']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0c93953b-fef5-4df5-b4eb-e7480fffc911",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = '0704aksdjfadkkasdukaksdjfjkad002.on-forge.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--377554db-3b2d-497f-bce1-eedd44023b7b",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = '2104lifewithdefenderisgood008.on-forge.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7ac614d5-5231-4457-baa0-7fd02f1683d2",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'johnmaiva-20.salmonmushroom-f0512d66.westus2.azurecontainerapps.io']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--816a7235-f2ee-4543-911d-b9ba5ce2c2e5",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "Archived landing hostname - CTI-2026-1218",
+      "description": "CTI-2026-1218 | Archived landing hostname. Exact hostname; past archive observation only; not current proof of malicious activity or compromise. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[domain-name:value = 'hgbetnufgr-5.salmonmushroom-f0512d66.westus2.azurecontainerapps.io']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/detections/suricata/domains.txt"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1f849616-67bd-4870-85cd-8569000052c4",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "mainContent.js Apple, Laravel - CTI-2026-1218",
+      "description": "CTI-2026-1218 | mainContent.js Apple, Laravel. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'dee89a25fa8125279f48a30baf900a173b5d7779a9e59a3d5cd147c14f6745ed']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7b712ef1-09f8-49c1-b45c-25ee17ae8f8d",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "mainContent.js Apple, Azure - CTI-2026-1218",
+      "description": "CTI-2026-1218 | mainContent.js Apple, Azure. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '2464bca30dd17b10862a7e1d7c8ccfbe30206a98af50602b2e8762e3113ea61e']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--51a72837-20cd-4231-b118-fc5380d9f885",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "mainContent.js Windows, Azure - CTI-2026-1218",
+      "description": "CTI-2026-1218 | mainContent.js Windows, Azure. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '9997abfa61f3b6db3b95ae167d37ccdacba0df8741c61341dd6833cd9d704cfb']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e34e7cb8-1b5c-4fb1-970e-9e9c4197df3c",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "mainContent.js Forge - CTI-2026-1218",
+      "description": "CTI-2026-1218 | mainContent.js Forge. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8697f99e4ab0e977649f0a8cc46806af77d46c5f18f37cc14c7a820ec1e4ddbe']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--94bd579f-5560-41b7-b719-c0074d7ae5c9",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "mainContent.js Vultr - CTI-2026-1218",
+      "description": "CTI-2026-1218 | mainContent.js Vultr. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'bea47ab69eed63099be7d03b102c2e5f38bc204dd40b55dec93a8d910b7f396e']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1c68eb58-db17-4096-933e-a65577a71f5b",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "custom.js Cluster A - CTI-2026-1218",
+      "description": "CTI-2026-1218 | custom.js Cluster A. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8695825588bcfe42efc5ec5fe9ebc21fd96f40d8008f3a48d29c476927761919']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--30f42c1d-3a34-43ac-81a4-590b3103486c",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "javascriptfile2.js Cluster A - CTI-2026-1218",
+      "description": "CTI-2026-1218 | javascriptfile2.js Cluster A. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '5973749fe22e6fb0265d04f08612276a1645c8a42fa677ff1f01504097229f5e']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--686e133b-3398-42e5-8e57-451d5d7b2d1c",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "custom.js Cluster B - CTI-2026-1218",
+      "description": "CTI-2026-1218 | custom.js Cluster B. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '298deae4484ebe1f2cf64669197a880d08f1c25852317d16e0feb9880a7b83fb']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--97ff1649-23bd-4e88-baba-0013a9741335",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "custom CSS Cluster B (Front Door and Pages) - CTI-2026-1218",
+      "description": "CTI-2026-1218 | custom CSS Cluster B (Front Door and Pages). Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '735daf181a5b84f429b01e4976e0969cff9d035514b2d9549553f091022c32b8']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2863f792-da50-4d48-b03d-401ece3dd683",
+      "created": "2026-12-29T21:41:00.237Z",
+      "modified": "2026-12-29T21:41:00.237Z",
+      "name": "custom.js Workers - CTI-2026-1218",
+      "description": "CTI-2026-1218 | custom.js Workers. Exact SHA-256 of an archived web response; compare like-for-like response bytes; not necessarily an endpoint file or proof of execution. Historical hunting only; current status not newly verified. Source: https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses",
+      "labels": [
+        "historical-hunt-only",
+        "cti-2026-1218"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '6933b674683c0c1874055a6a608a025d7807152a3ba0d686f1fb55774780b948']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-29T21:41:00.237Z",
+      "external_references": [
+        {
+          "source_name": "CTI-2026-1218",
+          "url": "https://github.com/mtb0x0/Cross-Platform-Tech-Support-Scareware-Kit-Technical-Writeup/blob/a3d2539dda3444fd7eb6e93a2575e149469edae3/README.md#script-hashes-sha-256-of-archived-responses"
+        }
+      ]
+    }
+  ]
+}
