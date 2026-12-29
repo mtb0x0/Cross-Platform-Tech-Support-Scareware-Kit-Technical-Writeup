@@ -7,7 +7,7 @@ Threat intelligence case study of a browser-based technical support scam that im
 | Report ID | CTI-2026-1218 |
 | Analysis dates | 18–19 December 2026; detection engineering 29 December 2026 |
 | Archived sighting range | 26 December 2025–18 December 2026 |
-| Evidence | Archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device |
+| Evidence | Archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and researcher-reported initial exposure and antivirus screening of the original visitor’s device |
 | Status date | Infrastructure observations as of 19 December 2026; not a current availability assessment |
 | Time convention | UTC scanner timestamps unless stated otherwise |
 
@@ -20,6 +20,7 @@ Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Insi
 - [Summary](#summary)
 - [Encounters](#encounters)
   - [Apple variant](#apple-variant)
+  - [Initial exposure and endpoint screening](#initial-exposure-and-endpoint-screening)
   - [Windows variant](#windows-variant)
 - [Technical analysis](#technical-analysis)
   - [MITRE ATT&CK (assessed)](#mitre-attck-assessed)
@@ -57,8 +58,8 @@ Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Insi
 | Microsoft-themed variants share code and tracking settings across Workers, Front Door, Pages, Blob Storage and Forge (Cluster B) | High for code reuse |
 | A common operator controls the related sites | Not established |
 | Native malware, persistence, C2 or data theft | No evidence observed |
-| Compromise of the original visitor's device | None identified in subsequent device examination |
-| Delivery route (typo, parked domain, paid ads) | Unknown |
+| Compromise of the original visitor's device | No detections in reported quick antivirus scans; compromise remains undetermined |
+| Delivery route | Accidental link navigation reported; originating URL, referral mechanism and redirect chain unverified |
 
 **Evidence scope:** 22 archived captures analyzed (21 scored malicious, 1 non-malicious comparison), 19 landing hostnames, 21 distinct effective URLs and eight hosting categories. The 357-day span is the first-to-last archived sighting, not continuous operation. These are sample counts, not a campaign-wide estimate.
 
@@ -71,6 +72,10 @@ A full-screen page styled as the "Apple Smart Protection Center" claimed access 
 - urlscan (18 Dec, 16:08:10 UTC): malicious, score 100, category phishing, brand "consumer tech support scam". 18 final requests, all to one host, one Cloudflare challenge POST, one partial audio response.
 - VirusTotal, exact URL: 0/93 at 15:54 UTC, 1/93 (Netcraft) by 18:09 UTC.
 - Sandbox (Windows 10 build 19044, Edge 133, 60 s): same host, path and parameter reproduced.
+
+### Initial exposure and endpoint screening
+
+**Researcher clarification, 29 December 2026.** The visitor inadvertently followed a link while browsing and reached the original scareware page. The originating URL and complete redirect chain were not captured. The visitor did not call the displayed number or grant remote access; they handed the device to the researcher for remediation. The researcher reports running quick scans with Malwarebytes and AVG Antivirus, both with no detections. Original scan logs and comprehensive forensic evidence are not available for review, and the device is unavailable for further examination. The precise scan time and settings were not recorded. These results are limited endpoint screening, not proof that the device was free of malware or persistence. Original endpoint compromise remains undetermined.
 
 ### Windows variant
 
@@ -112,7 +117,7 @@ The code findings in this section come from static review of captured response b
 | Network | Packet capture: 6 TCP connections to the shared Cloudflare IP with matching TLS server name. No evidence of periodic beaconing. Encrypted content not visible |
 | Exfiltration | Only target-origin POST is a Cloudflare challenge call with a 200 and zero-byte response. Body not supplied |
 | Windows lab capture | No displayed packet ties a download to Scan. Edge History not examined |
-| Original device | Subsequently examined; no malware or persistence found. No compromise identified. No call or remote access reported |
+| Original device | Researcher-reported Malwarebytes and AVG quick scans returned no detections; no call or remote access reported. No comprehensive forensic examination; compromise remains undetermined |
 
 ## Campaign scope and clusters
 
@@ -256,9 +261,9 @@ All 64 designed synthetic cases met their expected outcomes. The DNS and TLS pos
 - High: scam behavior, template reuse across clusters A and B.
 - Moderate: shared account for three Workers hosts in one namespace.
 - Low or none: operator identity, call center, victim count, advertising chain, current availability.
-- Open: how the visitor arrived (typo, parked domain redirect, malvertising); whether any call or remote session occurred; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate.
+- Open: exact originating URL, referral mechanism and redirect chain; original endpoint compromise beyond limited antivirus screening; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate. The researcher confirmed the visitor did not call or grant remote access.
 
-Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Production telemetry testing, fresh engine validation of the sanitized detection rules, formal STIX schema/pattern validation and live MISP import testing remain open. The public export files have passed offline structural and cross-format consistency checks.
+Toolkit code analysis was static. Original-device evidence is limited to the researcher-reported exposure and quick antivirus screening described above; the device is no longer available and no comprehensive forensic examination was performed. Production telemetry testing, fresh engine validation of the sanitized detection rules, formal STIX schema/pattern validation and live MISP import testing remain open. The public export files have passed offline structural and cross-format consistency checks.
 
 ## Timeline
 
@@ -275,6 +280,7 @@ Toolkit code analysis was static. The original visitor’s device was subsequent
 | 18 Dec | Reports submitted (user-confirmed, local date) |
 | 19 Dec | Laravel reports disabling one domain; Tawk.to confirms action |
 | 29 Dec | Original private detection suite meets all 64 synthetic test expectations; sanitized defender rules published as experimental |
+| 29 Dec | Researcher clarified accidental link navigation, no call or remote access, and two negative quick antivirus scans; prior device-examination wording corrected |
 
 ## Source discrepancies reconciled
 
