@@ -1,0 +1,21 @@
+title: Suspicious Tech Support Scareware URL Pattern
+id: 120cd96f-cce9-4950-858d-4d864b37e5f2
+status: experimental
+description: Experimental proxy hunt for the two path-plus-parameter patterns documented
+  in the public case study; validate against local data.
+author: mtb0
+date: 2026-12-29
+logsource:
+  category: proxy
+detection:
+  selection_path:
+    c-uri-stem:
+    - /mtrwut/index.html
+    - /wcdbcd/index.html
+  selection_parameter:
+    c-uri-query|re: (^|[?&])bcda=
+  condition: selection_path and selection_parameter
+falsepositives:
+- Legitimate applications using matching URL structures
+- Authorized security research
+level: low

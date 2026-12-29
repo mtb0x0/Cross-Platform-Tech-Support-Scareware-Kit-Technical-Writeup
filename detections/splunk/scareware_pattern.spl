@@ -1,0 +1,2 @@
+(Web.uri_path IN ("/mtrwut/index.html", "/wcdbcd/index.html"))
+| regex Web.uri_query="(^|[?&])bcda="
