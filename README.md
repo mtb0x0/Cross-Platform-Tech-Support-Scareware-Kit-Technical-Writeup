@@ -5,13 +5,13 @@ Threat intelligence case study of a browser-based technical support scam that im
 | Report metadata | Detail |
 | --- | --- |
 | Report ID | CTI-2026-1218 |
-| Analysis dates | 18–19 December 2026 |
+| Analysis dates | 18–19 December 2026; detection engineering 29 December 2026 |
 | Archived sighting range | 26 December 2025–18 December 2026 |
 | Evidence | Archived urlscan results, supplied script bodies, a sandbox report and packet capture, VirusTotal screenshots, and subsequent examination of the original visitor’s device |
 | Status date | Infrastructure observations as of 19 December 2026; not a current availability assessment |
 | Time convention | UTC scanner timestamps unless stated otherwise |
 
-**Handling note.** This is a sanitized public write-up. It omits callback phone numbers, full suspect hostname lists, account identifiers, victim details and private reporting receipts. Structured IOC exports (STIX, MISP, CSV) have not been regenerated or validated and are not included. The toolkit code analysis used captured response bodies; no callback calls were made. Do not visit live suspect pages, execute captured code or call callback numbers.
+**Handling note.** This is a sanitized public write-up. It omits callback phone numbers, the full private hostname register, account identifiers, victim details and private reporting receipts. The [public detections](detections/) include only the previously published archive-backed hostname subset. Structured IOC exports (STIX, MISP, CSV) have not been regenerated or validated and are not included. The toolkit code analysis used captured response bodies; no callback calls were made. Do not visit live suspect pages, execute captured code or call callback numbers.
 
 Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Inside a Cross-Platform Tech Support Scareware Kit](https://medium.com/@mtb0/one-fake-apple-alert-eight-hosting-services-inside-a-cross-platform-tech-support-scareware-kit-2826bacdf529).
 
@@ -33,6 +33,9 @@ Companion article on Medium: [One Fake Apple Alert, Eight Hosting Services: Insi
   - [Do not block](#do-not-block)
   - [Leads, not indicators](#leads-not-indicators)
 - [Detection and hunting guidance](#detection-and-hunting-guidance)
+  - [Detection rules for defenders](#detection-rules-for-defenders)
+  - [Offline detection validation](#offline-detection-validation--29-december-2026)
+  - [Hunting and triage](#hunting-and-triage)
 - [Response guidance](#response-guidance)
 - [Confidence, limitations and open questions](#confidence-limitations-and-open-questions)
 - [Timeline](#timeline)
@@ -197,14 +200,42 @@ Analytics script identifiers and configured domains, tracking domains, chat prop
 
 ## Detection and hunting guidance
 
-These are proposed hunting hypotheses, untested against production telemetry. Validate log availability, field mappings and expected benign matches before enforcing detections.
+### Detection rules for defenders
 
-- Hunt exact hostnames in DNS, proxy and EDR network events. Normalize hostnames and compare exact values. DNS cannot show paths or query parameters.
-- With full-URL telemetry, hunt the path-plus-parameter patterns above. A phone-number parameter alone is too broad.
-- In sandbox or secure web gateway logs, match the script response hashes. They are web response hashes, not endpoint file hashes.
-- Correlate device, user, browser process and timestamp. Look for follow-on activity: downloads, remote access tools, browser child processes, shells, persistence, credential entry.
-- A frozen browser tab alone is not a compromise.
-- Scope noise suppression to these rules, not global allowlists. Review temporary blocks after seven days.
+The [detections directory](detections/) provides experimental **Sigma rules** and companion network and SIEM detections for defenders investigating historical exposure to this scareware kit. The public hostname rules are scoped to 18 archive-backed hostnames already published in the companion research. They are hunting indicators, not a current blocklist or proof of compromise.
+
+| Detection | What to look for | Available rule or query |
+| --- | --- | --- |
+| DNS hostname | Exact historical hostname in Windows DNS or visible network DNS queries | [Sigma DNS](detections/sigma/scareware_dns.yml), [CrowdStrike Falcon / LogScale](detections/crowdstrike/scareware_dns.cql), [Suricata](detections/suricata/scareware.rules) |
+| Proxy hostname | Exact historical destination hostname in web proxy telemetry | [Sigma proxy host](detections/sigma/scareware_host.yml), [Splunk CIM](detections/splunk/scareware_host.spl) |
+| TLS SNI | Exact historical hostname in a visible TLS ClientHello | [Suricata](detections/suricata/scareware.rules) |
+| URL characteristics | Documented path combined with the callback parameter name, without matching a specific callback value | [Sigma proxy pattern](detections/sigma/scareware_pattern.yml), [Splunk URL pattern](detections/splunk/scareware_pattern.spl) |
+
+The Suricata rules are alert-only. DNS and TLS use the same exact-hostname dataset; the URL pattern is a separate hunting hypothesis requiring full URL or normalized path/query telemetry. See the [detection README](detections/README.md) for setup, limitations and data-source requirements.
+
+### Offline detection validation — 29 December 2026
+
+The original, broader private rule set was exercised using Suricata 8.0.9 against six synthetic offline PCAPs. The original synthetic captures, EVE events and engine logs were subsequently reconciled against the expected individual test cases.
+
+| Original signature | Positive alerts / cases | Negative alerts / cases |
+| --- | ---: | ---: |
+| DNS | 23/23 | 0/6 |
+| TLS SNI | 23/23 | 0/6 |
+| Scoped HTTP | 2/2 | 0/4 |
+| **Total** | **48/48** | **0/16** |
+
+All 64 designed synthetic cases met their expected outcomes. The DNS and TLS positives reuse the same 23-host watchlist, so these are not 46 distinct malicious hosts. No original incident PCAP was available for replay. Original Sigma validation and conversions to Splunk CIM and CrowdStrike Falcon/LogScale succeeded in the research environment; neither backend was runtime-tested.
+
+**Public release limitations:** the published subset removes five private hostname entries and omits the shared-storage host/path and its HTTP signature. The public rules passed offline content consistency checks, but the sanitized versions require fresh Sigma CLI validation, backend conversion, Suricata syntax checks and replay, and platform-specific runtime validation. The original synthetic results do not establish real-world sensitivity or false-positive rates, nor do they establish a new test result for the public subset. See the [validation record](detections/validation.md).
+
+### Hunting and triage
+
+- Normalize hostnames and compare exact values in DNS, proxy and EDR network events. Do not block entire provider domains or shared IP addresses.
+- Use the path-plus-parameter pattern with appropriate URL telemetry. A parameter name on its own is too broad; passive TLS inspection does not reveal encrypted URL paths. Encrypted DNS and encrypted ClientHello can reduce hostname visibility.
+- In sandbox or secure web gateway logs, compare the [archived script response hashes](#script-hashes-sha-256-of-archived-responses). These are web response hashes, not necessarily endpoint file hashes.
+- Correlate device, user, browser process and timestamp. Look for follow-on activity such as downloads, remote access tools, browser child processes, shells, persistence or credential entry.
+- Treat a historical hostname match as a triage lead: legitimate research, automated reputation checks and repurposed infrastructure may also match. A frozen browser tab alone is not a compromise.
+- Validate field mappings and benign matches before deployment. Scope any noise suppression to these rules, not global allowlists. Review temporary blocks after seven days.
 
 ## Response guidance
 
@@ -222,7 +253,7 @@ These are proposed hunting hypotheses, untested against production telemetry. Va
 - Low or none: operator identity, call center, victim count, advertising chain, current availability.
 - Open: how the visitor arrived (typo, parked domain redirect, malvertising); whether any call or remote session occurred; whether non-Apple Cluster B variants implement the same click and exit behavior; campaign-wide removal rate.
 
-Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Native product tests and formal schema validation of any structured exports remain open.
+Toolkit code analysis was static. The original visitor’s device was subsequently examined, with no malware or persistence found and no compromise identified. Production telemetry testing, fresh validation of the sanitized detection rules, and formal schema validation of structured IOC exports remain open.
 
 ## Timeline
 
@@ -238,6 +269,7 @@ Toolkit code analysis was static. The original visitor’s device was subsequent
 | 18 Dec 18:09 | VirusTotal URL 1/93 |
 | 18 Dec | Reports submitted (user-confirmed, local date) |
 | 19 Dec | Laravel reports disabling one domain; Tawk.to confirms action |
+| 29 Dec | Original private detection suite meets all 64 synthetic test expectations; sanitized defender rules published as experimental |
 
 ## Source discrepancies reconciled
 
